@@ -1,0 +1,13 @@
+name: verifica
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "arquivos: $(git ls-files | wc -l)"
+          test -f README.md
